@@ -115,7 +115,7 @@ struct CreateAccountView: View {
 
         Task {
             do {
-                try await container.container.authService.signUp(email: email, password: password, name: name)
+                _ = try await container.container.authService.signUp(email: email, password: password, name: name)
                 container.userEmail = email
                 container.userDisplayName = name
                 isLoading = false

@@ -22,11 +22,6 @@ struct PreferencesSectionView: View {
                     Text(unit).tag(unit)
                 }
             }
-
-            Toggle("Notificaciones para planes nuevos", isOn: Binding(
-                get: { viewModel.preferences.defaultNotificationsEnabled },
-                set: { viewModel.updateDefaultNotificationsEnabled($0) }
-            ))
         }
     }
 }
