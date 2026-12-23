@@ -18,6 +18,8 @@ enum ImageError: LocalizedError {
 final class LocalImageService: ImageServiceProtocol {
     private let fileManager: FileManager
     private let imagesDir: URL
+    /// iOS cifra las fotos y solo se pueden leer con el teléfono desbloqueado.
+    private static let writeOptions: Data.WritingOptions = [.atomic, .completeFileProtection]
 
     init(fileManager: FileManager = .default) {
         self.fileManager = fileManager
@@ -45,14 +47,14 @@ final class LocalImageService: ImageServiceProtocol {
         guard let jpegData = image.jpegData(compressionQuality: 0.8) else {
             throw ImageError.invalidData
         }
-        try jpegData.write(to: fullURL)
+        try jpegData.write(to: fullURL, options: Self.writeOptions)
 
         let thumbnailSize = CGSize(width: 200, height: 200)
         let thumbnailImage = image.preparingThumbnail(of: thumbnailSize) ?? image
         guard let thumbData = thumbnailImage.jpegData(compressionQuality: 0.6) else {
             throw ImageError.invalidData
         }
-        try thumbData.write(to: thumbURL)
+        try thumbData.write(to: thumbURL, options: Self.writeOptions)
 
         return PreparedMealImage(
             localPath: fullURL.path,

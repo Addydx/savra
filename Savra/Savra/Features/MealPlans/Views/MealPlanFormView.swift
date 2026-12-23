@@ -12,7 +12,8 @@ struct MealPlanFormView: View {
     @State private var minute: Int
     @State private var recurrenceKind: String
     @State private var selectedDays: Set<Int>
-    @State private var notificationsEnabled: Bool
+    /// Se conserva el valor guardado; vuelve a la pantalla cuando existan los recordatorios.
+    private let notificationsEnabled: Bool
     @State private var errorMessage: String?
 
     private let emojis = ["🍳", "🥗", "🌙", "🥪", "🍝", "🥣", "🍎", "☕", "🥤", "🍽️"]
@@ -36,7 +37,7 @@ struct MealPlanFormView: View {
         _selectedDays = State(initialValue: {
             Set(editPlan?.recurrenceRule.daysOfWeek?.map(\.rawValue) ?? [])
         }())
-        _notificationsEnabled = State(initialValue: editPlan?.notificationsEnabled ?? viewModel.container.preferencesStore.load().defaultNotificationsEnabled)
+        notificationsEnabled = editPlan?.notificationsEnabled ?? viewModel.container.preferencesStore.load().defaultNotificationsEnabled
     }
 
     var body: some View {
@@ -72,7 +73,6 @@ struct MealPlanFormView: View {
                             }
                         ), displayedComponents: .hourAndMinute)
                     }
-                    Toggle("Notificaciones", isOn: $notificationsEnabled)
                 }
 
                 Section("Repetición") {
